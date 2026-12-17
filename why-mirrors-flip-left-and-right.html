@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Why Mirrors Flip Left and Right</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf2ff; --surface:#ffffff; --surface2:#f7f9ff; --ink:#14172e; --muted:#4d5573;
+  --border:#14172e; --shadow:#14172e;
+  --coral:#ff5a4e; --cobalt:#2b50e0; --yellow:#ffc531; --mint:#25c79a; --lilac:#b79cff; --pink:#ff8fc7; --sky:#8fd8ff;
+  --mirror1:#dff4ff; --mirror2:#a8dcff;
+  --radius:24px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c1024;--surface:#171d3a;--surface2:#121830;--ink:#f2f5ff;--muted:#bcc5e6;--border:#e9edff;--shadow:#000000;--mirror1:#274b73;--mirror2:#17365c}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.55;
+  background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 1.4px,transparent 1.5px);background-size:26px 26px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+::selection{background:var(--yellow);color:#14172e}
+h1,h2,h3{font-family:"Bricolage Grotesque",Archivo,sans-serif;line-height:.98;margin:0;letter-spacing:-.01em}
+p{margin:0}
+button,input{font:inherit}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:8px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:6px;width:0;background:linear-gradient(90deg,var(--coral),var(--yellow),var(--mint),var(--cobalt));z-index:60}
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:3px solid var(--border)}
+.nav-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.02em;white-space:nowrap}
+.brand .flip{display:inline-block;transform:scaleX(-1);color:var(--coral)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.86rem;padding:8px 13px;min-height:36px;display:inline-flex;align-items:center;
+  border:2.5px solid var(--border);border-radius:999px;background:var(--surface);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s,box-shadow .15s}
+.pills a:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.pills a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+/* hero */
+.hero{position:relative;padding:56px 0 30px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.kicker{display:inline-block;background:var(--yellow);color:#14172e;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:7px 14px;border:2.5px solid #14172e;border-radius:999px;box-shadow:4px 4px 0 var(--shadow);transform:rotate(-2deg)}
+.hero h1{font-size:clamp(2.9rem,7.2vw,5.6rem);font-weight:800;margin:22px 0 18px}
+.hero h1 .strike{position:relative;white-space:nowrap}
+.hero h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.14em;background:var(--coral);border-radius:99px;transform:rotate(-2deg)}
+.hero h1 .hl{background:var(--sky);color:#14172e;padding:0 .14em;border:3px solid #14172e;border-radius:.18em;box-shadow:5px 5px 0 var(--shadow);display:inline-block;transform:rotate(-1deg)}
+.hero .lede{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:34rem;font-weight:500}
+.hero .lede strong{color:var(--ink)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:1rem;padding:13px 22px;border:3px solid var(--border);border-radius:16px;
+  background:var(--coral);color:#fff;box-shadow:5px 5px 0 var(--shadow);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--shadow)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--shadow)}
+.btn.alt{background:var(--surface);color:var(--ink)}
+.btn.blue{background:var(--cobalt)} .btn.green{background:var(--mint);color:#0c2b21} .btn.yellow{background:var(--yellow);color:#14172e}
+.btn.small{padding:9px 16px;font-size:.92rem;border-radius:13px;box-shadow:4px 4px 0 var(--shadow)}
+[data-angle][aria-pressed="true"]{background:var(--coral);color:#fff}
+.btn[aria-pressed="true"]{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow);filter:saturate(1.25) brightness(1.05)}
+.hero-stage{position:relative}
+.stage-card{background:var(--surface);border:3.5px solid var(--border);border-radius:28px;box-shadow:10px 10px 0 var(--shadow);padding:14px;position:relative}
+.stage-card svg{display:block;width:100%;height:auto}
+.sticker{position:absolute;z-index:3;font-weight:800;font-size:.82rem;padding:7px 13px;border:2.5px solid #14172e;border-radius:999px;box-shadow:3px 3px 0 var(--shadow);color:#14172e}
+.sticker.s1{background:var(--pink);top:-16px;right:22px;transform:rotate(4deg);animation:wiggle 3.4s ease-in-out infinite}
+.sticker.s2{background:var(--mint);bottom:-16px;left:26px;transform:rotate(-3deg)}
+@keyframes wiggle{0%,100%{transform:rotate(4deg)}50%{transform:rotate(1deg) translateY(3px)}}
+.float-letter{position:absolute;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;z-index:2;pointer-events:none;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+.wave-arm{transform-origin:318px 238px;animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-16deg)}}
+.sparkle{animation:twinkle 2.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
+/* marquee */
+.marquee{margin:44px 0 6px;background:var(--ink);color:var(--bg);border-top:3.5px solid var(--border);border-bottom:3.5px solid var(--border);
+  overflow:hidden;transform:rotate(-1.1deg) scale(1.02);padding:12px 0}
+@media (prefers-color-scheme:dark){.marquee{background:var(--yellow);color:#14172e}}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 26s linear infinite;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.04em;white-space:nowrap}
+.marquee-track span{padding:0 18px}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:64px 0 10px}
+.sec-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:14px;flex-wrap:wrap}
+.sec-num{flex:0 0 auto;width:58px;height:58px;border-radius:18px;border:3px solid #14172e;box-shadow:4px 4px 0 var(--shadow);
+  display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.5rem;color:#14172e;transform:rotate(-4deg)}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800;max-width:16ch}
+.sec-sub{color:var(--muted);font-size:1.08rem;max-width:46rem;font-weight:500;margin-bottom:26px}
+.sec-sub strong{color:var(--ink)}
+.answer-banner{background:var(--cobalt);color:#fff;border:3.5px solid var(--border);border-radius:26px;box-shadow:9px 9px 0 var(--shadow);
+  padding:30px 34px;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.5rem,3.4vw,2.4rem);font-weight:700;line-height:1.15;margin-bottom:34px}
+.answer-banner .u{background:var(--yellow);color:#14172e;padding:0 .18em;border-radius:.2em;display:inline-block;transform:rotate(-1deg)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+.controls .lbl{font-weight:800;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.panel{background:var(--surface);border:3.5px solid var(--border);border-radius:var(--radius);box-shadow:8px 8px 0 var(--shadow);padding:20px;position:relative}
+.panel h3{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+.panel .cap{color:var(--muted);font-size:.97rem;font-weight:500}
+.panel svg{display:block;width:100%;height:auto}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 11px;border:2.5px solid #14172e;border-radius:999px;color:#14172e;margin-bottom:12px}
+.axis-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.axis{border:3.5px solid var(--border);border-radius:20px;padding:18px 20px;box-shadow:6px 6px 0 var(--shadow);background:var(--surface);transition:transform .2s,background .2s}
+.axis .ax{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.axis .val{font-family:"Bricolage Grotesque",sans-serif;font-size:1.65rem;font-weight:800;margin:4px 0}
+.axis p{color:var(--muted);font-size:.94rem;font-weight:500}
+.axis.hot{transform:translateY(-6px) rotate(-.6deg)}
+.axis.hot.same{background:var(--mint);color:#0c2b21}.axis.hot.flip{background:var(--coral);color:#fff}
+.axis.hot p,.axis.hot .ax{color:inherit;opacity:.85}
+.callout{margin-top:26px;border:3.5px dashed var(--border);border-radius:20px;padding:20px 24px;background:var(--surface2);font-size:1.05rem;font-weight:600}
+.callout .mono{color:var(--cobalt)}
+@media (prefers-color-scheme:dark){.callout .mono{color:var(--sky)}}
+[data-arm]{display:none}
+svg[data-mode="right"] [data-arm="right"],svg[data-mode="up"] [data-arm="up"],svg[data-mode="toward"] [data-arm="toward"]{display:block}
+.draggable{cursor:grab;touch-action:none}
+.draggable:active{cursor:grabbing}
+.draggable:focus-visible{outline:none}
+.draggable:focus .halo{stroke:var(--cobalt);stroke-width:4;opacity:1}
+.halo{opacity:0;transition:opacity .2s}
+.hint{font-size:.88rem;color:var(--muted);font-weight:700;margin-top:10px;display:flex;gap:8px;align-items:center}
+.hint::before{content:"↔";font-weight:800;color:var(--coral)}
+/* trap card 3d */
+.trap-stage{perspective:1100px;display:grid;place-items:center;padding:26px 0 8px;position:relative;min-height:380px}
+.trap-card{width:min(300px,78vw);aspect-ratio:3/3.9;position:relative;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.3,1.4,.4,1)}
+.trap-face{position:absolute;inset:0;border:3.5px solid var(--border);border-radius:24px;box-shadow:8px 8px 0 var(--shadow);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px}
+.trap-face.front{background:linear-gradient(160deg,var(--sky),#e8f7ff)}
+.trap-face.back{background:linear-gradient(160deg,var(--lilac),#efe8ff);transform:rotateY(180deg)}
+.trap-face .who{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.78rem;letter-spacing:.14em;color:#14172e}
+.trap-mirror{position:absolute;width:min(300px,78vw);aspect-ratio:3/3.9;border:3.5px solid var(--border);border-radius:24px;box-shadow:8px 8px 0 var(--shadow);
+  background:linear-gradient(160deg,#e8f7ff,var(--sky));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;
+  opacity:0;pointer-events:none;transform:scaleX(-1) scale(.94);transition:opacity .45s,transform .6s cubic-bezier(.3,1.4,.4,1)}
+.trap-mirror .who{transform:scaleX(-1)}
+.trap-stage.mirror-on .trap-mirror{opacity:1;transform:scaleX(-1) scale(1)}
+.trap-stage.mirror-on .trap-card{opacity:0}
+.trap-card{transition:transform .95s cubic-bezier(.3,1.4,.4,1),opacity .3s}
+.verdict{margin-top:18px;min-height:3.4em;font-weight:600;font-size:1.02rem;background:var(--surface2);border:3px solid var(--border);border-radius:16px;padding:14px 18px}
+/* text playground */
+.text-input{width:100%;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:.06em;text-transform:uppercase;
+  padding:14px 18px;border:3.5px solid var(--border);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:5px 5px 0 var(--shadow)}
+.text-input:focus{outline:3px solid var(--cobalt);outline-offset:2px}
+.chiprow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.chip{font-weight:800;font-size:.88rem;padding:8px 15px;min-height:40px;border:2.5px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s,box-shadow .15s}
+.chip:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.word-tile{min-height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;overflow:hidden}
+.word-tile .word{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.7rem,4.4vw,2.7rem);letter-spacing:.05em;word-break:break-all;line-height:1.05}
+.mirrored{transform:scaleX(-1)}
+.word-tile.mirror-tile{background:linear-gradient(155deg,var(--mirror1),var(--mirror2));color:#12233d}
+.word-tile.amb-tile{background:var(--yellow);color:#14172e}
+.sheet-stage{perspective:1000px;display:grid;place-items:center;padding:30px 0 6px}
+.sheet{width:min(360px,86vw);aspect-ratio:16/9.5;position:relative;transform-style:preserve-3d}
+.sheet-face{position:absolute;inset:0;border:3.5px solid var(--border);border-radius:18px;display:grid;place-items:center;
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.6rem,5vw,2.5rem);letter-spacing:.05em;
+  background:color-mix(in srgb,var(--sky) 34%,transparent);color:var(--ink);box-shadow:7px 7px 0 var(--shadow)}
+.sheet-face small{position:absolute;bottom:10px;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;font-weight:700;color:var(--muted)}
+input[type="range"]{width:100%;height:44px;accent-color:var(--coral);cursor:pointer}
+.slider-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;font-weight:800;font-size:.9rem}
+.slider-row .end{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);text-align:center;max-width:7.5em;line-height:1.3}
+/* glove */
+.glove-stage{display:grid;place-items:center;padding:14px 0 4px;min-height:280px}
+.glove-stage svg{width:min(210px,60vw)}
+#mirrorGloveWrap{transition:transform .35s cubic-bezier(.3,1.3,.4,1)}
+.score-chip{display:inline-flex;align-items:center;gap:8px;font-weight:800;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;border:3px solid var(--border)}
+@media (prefers-color-scheme:dark){.score-chip{background:var(--yellow);color:#14172e}}
+/* quiz */
+.quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.qcard{background:var(--surface);border:3.5px solid var(--border);border-radius:var(--radius);box-shadow:7px 7px 0 var(--shadow);padding:22px}
+.qcard .qtag{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.qcard h3{font-size:1.28rem;margin:8px 0 16px;line-height:1.2}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font-weight:700;font-size:.98rem;padding:12px 16px;border:3px solid var(--border);border-radius:14px;background:var(--surface2);color:var(--ink);
+  box-shadow:4px 4px 0 var(--shadow);transition:transform .13s,box-shadow .13s,background .2s}
+.opt:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--shadow)}
+.opt:disabled{cursor:default;opacity:.92}
+.opt.correct{background:var(--mint);color:#0c2b21}
+.opt.wrong{background:var(--coral);color:#fff;animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.explain{display:none;margin-top:14px;font-weight:600;font-size:.96rem;background:var(--surface2);border-left:6px solid var(--yellow);border-radius:0 12px 12px 0;padding:12px 15px}
+.explain.show{display:block;animation:pop .35s cubic-bezier(.3,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.quiz-final{margin-top:26px;text-align:center;padding:30px 24px;border-radius:26px;border:3.5px solid var(--border);box-shadow:8px 8px 0 var(--shadow);
+  background:var(--yellow);color:#14172e;display:none;position:relative;overflow:hidden}
+.quiz-final.show{display:block}
+.quiz-final h3{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:8px}
+.quiz-final p{font-weight:600;max-width:38rem;margin:0 auto 18px}
+.confetti{position:absolute;top:-14px;width:11px;height:16px;border-radius:3px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(340px) rotate(680deg);opacity:.15}}
+/* takeaway */
+.takeaway{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-bottom:20px}
+.formula{background:var(--ink);color:var(--bg);border:3.5px solid var(--border);border-radius:26px;box-shadow:9px 9px 0 var(--shadow);padding:30px}
+@media (prefers-color-scheme:dark){.formula{background:var(--surface)}}
+.formula .big{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:clamp(1.5rem,4.4vw,2.5rem);margin:14px 0}
+.formula .big .neg{color:var(--coral)}
+.formula p{opacity:.88;font-weight:500}
+.try-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.try-list li{display:flex;gap:14px;align-items:flex-start;font-weight:600}
+.try-list .n{flex:0 0 auto;width:34px;height:34px;border-radius:11px;border:2.5px solid #14172e;display:grid;place-items:center;font-weight:800;color:#14172e;box-shadow:3px 3px 0 var(--shadow)}
+footer{padding:44px 0 60px;text-align:center;color:var(--muted);font-weight:600}
+footer .big{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;color:var(--ink);margin-bottom:8px}
+.reveal{opacity:1;transform:none}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:900px){
+  .hero-grid,.duo,.takeaway{grid-template-columns:1fr}
+  .trio,.quiz-grid{grid-template-columns:1fr}
+  .axis-row{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+  section{padding-top:48px}
+  .answer-banner{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<nav aria-label="Sections">
+  <div class="nav-in">
+    <div class="brand">MIRROR <span class="flip">LAB</span></div>
+    <div class="pills">
+      <a href="#lab">The lab</a><a href="#trap">The trap</a><a href="#text">Text</a>
+      <a href="#glove">Glove</a><a href="#tilt">Tilt it</a><a href="#rays">Rays</a>
+      <a href="#two">Two mirrors</a><a href="#quiz">Quiz</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">A classic brain-bender</span>
+      <h1>Mirrors don&rsquo;t flip <span class="strike">left&nbsp;&amp;&nbsp;right</span>.<br>They flip <span class="hl">front&nbsp;&amp;&nbsp;back</span>.</h1>
+      <p class="lede">Your reflection raises the hand on the <strong>same side of the room</strong> as yours. So why does it feel swapped — and why doesn&rsquo;t up become down? <strong>Drag, point, tilt and type</strong> your way to the answer.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#lab">Start the 10-second test ↓</a>
+        <a class="btn alt" href="#quiz">Skip to the quiz</a>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <span class="float-letter" style="--r:-10deg;top:-26px;left:-8px;font-size:3.4rem;color:var(--coral)">R</span>
+      <span class="float-letter" style="--r:8deg;bottom:6px;right:-4px;font-size:3rem;color:var(--cobalt);transform:scaleX(-1);animation-delay:1.2s">R</span>
+      <div class="stage-card">
+        <span class="sticker s1">same side of the room!</span>
+        <svg viewBox="0 0 520 440" role="img" aria-label="You wave your right hand at a mirror; the reflection waves back with the hand on the same side of the room">
+          <defs>
+            <linearGradient id="heroMirror" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e6f6ff"/><stop offset=".55" stop-color="#a8dcff"/><stop offset="1" stop-color="#7cc4f5"/>
+            </linearGradient>
+          </defs>
+          <rect x="96" y="18" width="328" height="368" rx="34" fill="url(#heroMirror)" stroke="#14172e" stroke-width="7"/>
+          <path d="M150 360 L300 40 L352 40 L202 360 Z" fill="#ffffff" opacity=".28"/>
+          <path d="M226 360 L352 96 L382 96 L256 360 Z" fill="#ffffff" opacity=".2"/>
+          <!-- reflection -->
+          <g>
+            <path d="M196 386 Q200 292 260 286 Q320 292 324 386 Z" fill="#2b50e0" stroke="#14172e" stroke-width="6"/>
+            <path d="M238 292 Q260 312 282 292 L282 330 Q260 346 238 330 Z" fill="#ffc531" stroke="#14172e" stroke-width="5"/>
+            <circle cx="260" cy="216" r="58" fill="#f2b183" stroke="#14172e" stroke-width="6"/>
+            <path d="M202 208 Q204 148 262 146 Q320 148 318 212 Q300 176 262 178 Q224 176 202 208Z" fill="#33304f" stroke="#14172e" stroke-width="5"/>
+            <circle cx="238" cy="222" r="6" fill="#14172e"/><circle cx="284" cy="222" r="6" fill="#14172e"/>
+            <path d="M240 250 Q260 266 282 250" fill="none" stroke="#14172e" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="216" cy="242" r="10" fill="#ff8fc7" opacity=".8"/><circle cx="306" cy="242" r="10" fill="#ff8fc7" opacity=".8"/>
+            <!-- reflection left arm (screen right) waving -->
+            <g class="wave-arm">
+              <path d="M318 306 Q378 268 384 196" fill="none" stroke="#2b50e0" stroke-width="34" stroke-linecap="round"/>
+              <path d="M318 306 Q378 268 384 196" fill="none" stroke="#14172e" stroke-width="40" stroke-linecap="round" opacity="0"/>
+              <circle cx="386" cy="182" r="24" fill="#f2b183" stroke="#14172e" stroke-width="6"/>
+              <path d="M372 164 l-8 -20 M388 160 l0 -24 M402 166 l10 -20" stroke="#14172e" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <path d="M204 312 Q164 344 158 386" fill="none" stroke="#2b50e0" stroke-width="32" stroke-linecap="round"/>
+          </g>
+          <path class="sparkle" d="M150 96 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6Z" fill="#ffc531" stroke="#14172e" stroke-width="3"/>
+          <path class="sparkle" style="animation-delay:.8s" d="M392 330 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5Z" fill="#ff8fc7" stroke="#14172e" stroke-width="3"/>
+          <!-- you, from behind, foreground -->
+          <g>
+            <path d="M18 440 Q30 356 128 348 Q226 356 238 440 Z" fill="#ff5a4e" stroke="#14172e" stroke-width="7"/>
+            <circle cx="128" cy="298" r="62" fill="#33304f" stroke="#14172e" stroke-width="7"/>
+            <path d="M78 322 Q128 352 180 320 Q172 366 128 368 Q84 366 78 322Z" fill="#f2b183" stroke="#14172e" stroke-width="5"/>
+            <path d="M206 382 Q292 356 322 300" fill="none" stroke="#ff5a4e" stroke-width="38" stroke-linecap="round"/>
+            <path d="M206 382 Q292 356 322 300" fill="none" stroke="#14172e" stroke-width="44" stroke-linecap="round" opacity="0"/>
+            <circle cx="330" cy="288" r="25" fill="#f2b183" stroke="#14172e" stroke-width="6"/>
+            <path d="M316 268 l-8 -20 M332 264 l2 -24 M346 270 l12 -18" stroke="#14172e" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <text x="338" y="66" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="15" fill="#14172e">its LEFT</text>
+          <text x="338" y="86" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="15" fill="#14172e">hand</text>
+          <text x="330" y="416" font-family="IBM Plex Mono" font-weight="700" font-size="15" fill="#14172e">your RIGHT hand →</text>
+        </svg>
+        <span class="sticker s2">both hands: east side of the room</span>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 LAB -->
+<section id="lab">
+  <div class="sec-head reveal"><div class="sec-num" style="background:var(--coral);color:#fff">1</div>
+    <h2>Point three ways. Only one flips.</h2></div>
+  <p class="sec-sub reveal">Stand in front of a mirror and point. <strong>Up</strong> stays up. <strong>Sideways</strong> stays on the same side of the room. But point <strong>at the mirror</strong> and your reflection points back out at you. That third direction — front-to-back — is the only one a mirror reverses. Try all three, then drag yourself around the top-view map.</p>
+
+  <div class="controls reveal" role="group" aria-label="Pointing direction">
+    <span class="lbl">You point…</span>
+    <button class="btn small" data-point="right" aria-pressed="true">→ To your right</button>
+    <button class="btn small blue" data-point="up" aria-pressed="false">↑ Up</button>
+    <button class="btn small yellow" data-point="toward" aria-pressed="false">⊙ At the mirror</button>
+  </div>
+
+  <div class="duo">
+    <div class="panel reveal">
+      <span class="tag" style="background:var(--sky)">What you see</span>
+      <svg id="frontSvg" data-mode="right" viewBox="0 0 520 430" role="img" aria-label="Front view of you and your reflection pointing">
+        <defs><linearGradient id="labMirror" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e6f6ff"/><stop offset="1" stop-color="#8fd0f7"/></linearGradient></defs>
+        <rect x="104" y="16" width="312" height="352" rx="30" fill="url(#labMirror)" stroke="#14172e" stroke-width="7"/>
+        <path d="M150 350 L292 34 L340 34 L198 350Z" fill="#fff" opacity=".25"/>
+        <!-- reflection body -->
+        <path d="M198 368 Q202 282 260 276 Q318 282 322 368Z" fill="#2b50e0" stroke="#14172e" stroke-width="6"/>
+        <circle cx="260" cy="206" r="56" fill="#f2b183" stroke="#14172e" stroke-width="6"/>
+        <path d="M204 198 Q206 140 262 138 Q318 140 316 202 Q298 168 262 170 Q226 168 204 198Z" fill="#33304f" stroke="#14172e" stroke-width="5"/>
+        <circle cx="238" cy="212" r="6" fill="#14172e"/><circle cx="284" cy="212" r="6" fill="#14172e"/>
+        <path d="M242 238 Q260 252 280 238" fill="none" stroke="#14172e" stroke-width="6" stroke-linecap="round"/>
+        <!-- reflection arms -->
+        <g data-arm="right">
+          <path d="M314 300 Q392 292 428 262" fill="none" stroke="#2b50e0" stroke-width="32" stroke-linecap="round"/>
+          <circle cx="440" cy="256" r="22" fill="#f2b183" stroke="#14172e" stroke-width="6"/>
+          <path d="M452 240 l22 -10 M458 258 l24 0" stroke="#14172e" stroke-width="7" stroke-linecap="round"/>
+          <path d="M206 306 Q168 336 162 368" fill="none" stroke="#2b50e0" stroke-width="30" stroke-linecap="round"/>
+        </g>
+        <g data-arm="up">
+          <path d="M314 298 Q380 250 392 168" fill="none" stroke="#2b50e0" stroke-width="32" stroke-linecap="round"/>
+          <circle cx="394" cy="150" r="22" fill="#f2b183" stroke="#14172e" stroke-width="6"/>
+          <path d="M394 128 l0 -26 M376 134 l-14 -20" stroke="#14172e" stroke-width="7" stroke-linecap="round"/>
+          <path d="M206 306 Q168 336 162 368" fill="none" stroke="#2b50e0" stroke-width="30" stroke-linecap="round"/>
+        </g>
+        <g data-arm="toward">
+          <path d="M312 302 Q348 292 356 272" fill="none" stroke="#2b50e0" stroke-width="34" stroke-linecap="round"/>
+          <circle cx="362" cy="262" r="38" fill="#f2b183" stroke="#14172e" stroke-width="6"/>
+          <path d="M340 240 q10 14 22 14 M336 264 q16 12 34 8 M344 288 q14 8 28 2" fill="none" stroke="#14172e" stroke-width="5" stroke-linecap="round"/>
+          <path d="M206 306 Q168 336 162 368" fill="none" stroke="#2b50e0" stroke-width="30" stroke-linecap="round"/>
+        </g>
+        <!-- you foreground -->
+        <path d="M96 430 Q110 362 196 354 Q282 362 296 430Z" fill="#ff5a4e" stroke="#14172e" stroke-width="7"/>
+        <circle cx="196" cy="308" r="54" fill="#33304f" stroke="#14172e" stroke-width="7"/>
+        <path d="M152 330 Q196 356 242 328 Q234 368 196 370 Q158 368 152 330Z" fill="#f2b183" stroke="#14172e" stroke-width="5"/>
+        <g data-arm="right">
+          <path d="M272 392 Q366 384 424 352" fill="none" stroke="#ff5a4e" stroke-width="36" stroke-linecap="round"/>
+          <circle cx="438" cy="346" r="23" fill="#f2b183" stroke="#14172e" stroke-width="6"/>
+          <path d="M452 330 l22 -10 M458 348 l24 0" stroke="#14172e" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g data-arm="up">
+          <path d="M272 390 Q368 350 392 262" fill="none" stroke="#ff5a4e" stroke-width="36" stroke-linecap="round"/>
+          <circle cx="396" cy="244" r="23" fill="#f2b183" stroke="#14172e" stroke-width="6"/>
+          <path d="M396 222 l0 -26 M378 228 l-14 -20" stroke="#14172e" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g data-arm="toward">
+          <path d="M268 388 Q316 372 330 348" fill="none" stroke="#ff5a4e" stroke-width="34" stroke-linecap="round"/>
+          <circle cx="336" cy="340" r="17" fill="#f2b183" stroke="#14172e" stroke-width="6"/>
+          <circle cx="336" cy="340" r="5" fill="#14172e"/>
+        </g>
+      </svg>
+      <p class="cap" id="frontCap" aria-live="polite"></p>
+    </div>
+
+    <div class="panel reveal">
+      <span class="tag" style="background:var(--mint)">What the mirror actually did · top view</span>
+      <svg id="topSvg" data-mode="right" viewBox="0 0 520 430" role="img" aria-label="Top view map showing you, the mirror, and your virtual image behind it">
+        <rect x="30" y="26" width="460" height="72" rx="14" fill="#b79cff" opacity=".35"/>
+        <text x="260" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="14" fill="currentColor">BEHIND THE MIRROR · virtual image</text>
+        <rect x="30" y="98" width="460" height="300" rx="14" fill="#25c79a" opacity=".14"/>
+        <text x="260" y="388" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="14" fill="currentColor">REAL SIDE · you</text>
+        <line x1="44" y1="98" x2="476" y2="98" stroke="#2b50e0" stroke-width="10" stroke-linecap="round"/>
+        <g stroke="#2b50e0" stroke-width="4" stroke-linecap="round">
+          <path d="M80 98 l-14 -16 M140 98 l-14 -16 M200 98 l-14 -16 M260 98 l-14 -16 M320 98 l-14 -16 M380 98 l-14 -16 M440 98 l-14 -16"/>
+        </g>
+        <text x="486" y="92" text-anchor="end" font-family="IBM Plex Mono" font-weight="700" font-size="14" fill="#2b50e0">MIRROR</text>
+        <line id="linkLine" x1="260" y1="286" x2="260" y2="66" stroke="currentColor" stroke-width="3.5" stroke-dasharray="8 8" opacity=".65"/>
+        <g id="distTicks" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+          <path id="tickA" d="M248 192 h24"/><path id="tickB" d="M248 82 h24" transform="translate(0,-0)"/>
+        </g>
+        <!-- image token -->
+        <g id="imageToken" transform="translate(260,66)">
+          <path d="M-34 22 Q0 40 34 22 L30 44 Q0 56 -30 44Z" fill="#2b50e0" stroke="#14172e" stroke-width="5"/>
+          <circle r="27" fill="#f2b183" stroke="#14172e" stroke-width="5"/>
+          <path d="M-27 -4 Q0 -34 27 -4 Q12 -16 0 -15 Q-14 -16 -27 -4Z" fill="#33304f"/>
+          <path d="M-8 24 L0 40 L8 24Z" fill="#f2b183" stroke="#14172e" stroke-width="4"/>
+          <g data-arm="right"><path d="M30 6 H96" stroke="#ff5a4e" stroke-width="11" stroke-linecap="round"/><path d="M96 -8 L122 6 L96 20Z" fill="#ff5a4e" stroke="#14172e" stroke-width="4"/></g>
+          <g data-arm="up"><circle cx="52" cy="-30" r="17" fill="#ffc531" stroke="#14172e" stroke-width="5"/><circle cx="52" cy="-30" r="5.5" fill="#14172e"/><text x="78" y="-24" font-family="IBM Plex Mono" font-weight="700" font-size="14" fill="currentColor">up</text></g>
+          <g data-arm="toward"><path d="M0 42 V104" stroke="#ff5a4e" stroke-width="11" stroke-linecap="round"/><path d="M-14 104 L0 132 L14 104Z" fill="#ff5a4e" stroke="#14172e" stroke-width="4"/></g>
+        </g>
+        <!-- you token -->
+        <g id="youToken" class="draggable" transform="translate(260,286)" tabindex="0" role="slider" aria-label="Your position. Drag, or use arrow keys." aria-valuetext="center">
+          <circle class="halo" r="52" fill="none" stroke="none"/>
+          <path d="M-36 -20 Q0 -40 36 -20 L32 -46 Q0 -58 -32 -46Z" fill="#ff5a4e" stroke="#14172e" stroke-width="5"/>
+          <circle r="29" fill="#33304f" stroke="#14172e" stroke-width="5"/>
+          <path d="M-9 -26 L0 -44 L9 -26Z" fill="#f2b183" stroke="#14172e" stroke-width="4"/>
+          <text y="8" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="13" fill="#fff">YOU</text>
+          <g data-arm="right"><path d="M32 -4 H98" stroke="#ff5a4e" stroke-width="11" stroke-linecap="round"/><path d="M98 -18 L124 -4 L98 10Z" fill="#ff5a4e" stroke="#14172e" stroke-width="4"/></g>
+          <g data-arm="up"><circle cx="54" cy="-34" r="17" fill="#ffc531" stroke="#14172e" stroke-width="5"/><circle cx="54" cy="-34" r="5.5" fill="#14172e"/><text x="80" y="-28" font-family="IBM Plex Mono" font-weight="700" font-size="14" fill="currentColor">up</text></g>
+          <g data-arm="toward"><path d="M0 -46 V-108" stroke="#ff5a4e" stroke-width="11" stroke-linecap="round"/><path d="M-14 -108 L0 -136 L14 -108Z" fill="#ff5a4e" stroke="#14172e" stroke-width="4"/></g>
+        </g>
+        <text id="distLabel" x="276" y="180" font-family="IBM Plex Mono" font-weight="700" font-size="14" fill="currentColor"></text>
+      </svg>
+      <p class="cap">Your image is always the same distance <em>behind</em> the mirror as you are in front — and directly opposite you, never shifted sideways.</p>
+      <p class="hint">Drag yourself around the map (or focus and use arrow keys).</p>
+    </div>
+  </div>
+
+  <div class="axis-row reveal">
+    <div class="axis" id="axisX"><div class="ax">X · side to side</div><div class="val">stays put ✓</div><p>East stays east. Your right hand and its hand are on the same side of the room.</p></div>
+    <div class="axis" id="axisY"><div class="ax">Y · up and down</div><div class="val">stays put ✓</div><p>Head stays above feet. Gravity is not involved — the mirror simply never touches this axis.</p></div>
+    <div class="axis" id="axisZ"><div class="ax">Z · front to back</div><div class="val">REVERSED ⇄</div><p>The axis poking straight into the mirror flips. Nose points out instead of in. This is the whole trick.</p></div>
+  </div>
+  <div class="callout reveal">So why does it <em>look</em> left-right swapped? Because the reflection faces the opposite way. A person facing you whose hand is on the east side must be raising their <strong>left</strong> hand. Your brain labels hands by anatomy — the mirror only moved front-to-back.</div>
+</section>
+
+<!-- 2 TRAP -->
+<section id="trap">
+  <div class="sec-head reveal"><div class="sec-num" style="background:var(--yellow)">2</div>
+    <h2>The comparison trap</h2></div>
+  <p class="sec-sub reveal">To compare yourself with your reflection, you imagine <strong>turning around to face the same way it does</strong>. Almost everyone imagines spinning around a vertical axis — like turning to face someone — because gravity and your body make that natural. That spin is what swaps left and right in your head. Try the alternative: a somersault.</p>
+  <div class="panel reveal">
+    <div class="controls" role="group" aria-label="How to turn around">
+      <button class="btn small blue" data-trap="spin" aria-pressed="false">↻ Spin around (vertical axis)</button>
+      <button class="btn small" data-trap="somersault" aria-pressed="false">⟲ Somersault (horizontal axis)</button>
+      <button class="btn small yellow" data-trap="mirror" aria-pressed="false">▦ What the mirror does</button>
+      <button class="btn small alt" data-trap="reset" aria-pressed="true">Reset</button>
+    </div>
+    <div class="trap-stage" id="trapStage">
+      <div class="trap-card" id="trapCard">
+        <div class="trap-face front">
+          <span class="who">YOU · FRONT</span>
+          <svg viewBox="0 0 200 240" width="170" role="img" aria-label="Character facing you wearing a shirt with the letter R, red glove on the right hand">
+            <path d="M52 226 Q56 150 100 144 Q144 150 148 226Z" fill="#ff5a4e" stroke="#14172e" stroke-width="6"/>
+            <text x="100" y="202" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="44" fill="#fff">R</text>
+            <circle cx="100" cy="92" r="46" fill="#f2b183" stroke="#14172e" stroke-width="6"/>
+            <path d="M54 86 Q56 40 102 38 Q148 40 146 88 Q132 60 101 62 Q70 60 54 86Z" fill="#33304f" stroke="#14172e" stroke-width="5"/>
+            <circle cx="84" cy="96" r="5" fill="#14172e"/><circle cx="118" cy="96" r="5" fill="#14172e"/>
+            <path d="M86 118 Q101 130 117 118" fill="none" stroke="#14172e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M56 164 Q24 190 20 224" fill="none" stroke="#ff5a4e" stroke-width="24" stroke-linecap="round"/>
+            <path d="M144 164 Q176 190 180 224" fill="none" stroke="#ff5a4e" stroke-width="24" stroke-linecap="round"/>
+            <circle cx="18" cy="228" r="16" fill="#e6392e" stroke="#14172e" stroke-width="5"/>
+            <circle cx="182" cy="228" r="16" fill="#2b50e0" stroke="#14172e" stroke-width="5"/>
+          </svg>
+          <span class="who">red glove = RIGHT hand</span>
+        </div>
+        <div class="trap-face back">
+          <span class="who">YOU · BACK</span>
+          <svg viewBox="0 0 200 240" width="170" role="img" aria-label="Back of the character">
+            <path d="M52 226 Q56 150 100 144 Q144 150 148 226Z" fill="#ff5a4e" stroke="#14172e" stroke-width="6"/>
+            <path d="M72 150 Q100 178 128 150 Q122 196 100 198 Q78 196 72 150Z" fill="#d63f34" stroke="#14172e" stroke-width="5"/>
+            <circle cx="100" cy="92" r="46" fill="#33304f" stroke="#14172e" stroke-width="6"/>
+            <path d="M64 118 Q100 142 138 116 Q132 152 100 154 Q68 152 64 118Z" fill="#f2b183" stroke="#14172e" stroke-width="5"/>
+            <path d="M56 164 Q24 190 20 224" fill="none" stroke="#ff5a4e" stroke-width="24" stroke-linecap="round"/>
+            <path d="M144 164 Q176 190 180 224" fill="none" stroke="#ff5a4e" stroke-width="24" stroke-linecap="round"/>
+            <circle cx="18" cy="228" r="16" fill="#e6392e" stroke="#14172e" stroke-width="5"/>
+            <circle cx="182" cy="228" r="16" fill="#2b50e0" stroke="#14172e" stroke-width="5"/>
+          </svg>
+          <span class="who">red glove still on your right</span>
+        </div>
+      </div>
+      <div class="trap-mirror" aria-hidden="true">
+        <span class="who">REFLECTION</span>
+        <svg viewBox="0 0 200 240" width="170">
+          <path d="M52 226 Q56 150 100 144 Q144 150 148 226Z" fill="#ff5a4e" stroke="#14172e" stroke-width="6"/>
+          <text x="100" y="202" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="44" fill="#fff">R</text>
+          <circle cx="100" cy="92" r="46" fill="#f2b183" stroke="#14172e" stroke-width="6"/>
+          <path d="M54 86 Q56 40 102 38 Q148 40 146 88 Q132 60 101 62 Q70 60 54 86Z" fill="#33304f" stroke="#14172e" stroke-width="5"/>
+          <circle cx="84" cy="96" r="5" fill="#14172e"/><circle cx="118" cy="96" r="5" fill="#14172e"/>
+          <path d="M86 118 Q101 130 117 118" fill="none" stroke="#14172e" stroke-width="5" stroke-linecap="round"/>
+          <path d="M56 164 Q24 190 20 224" fill="none" stroke="#ff5a4e" stroke-width="24" stroke-linecap="round"/>
+          <path d="M144 164 Q176 190 180 224" fill="none" stroke="#ff5a4e" stroke-width="24" stroke-linecap="round"/>
+          <circle cx="182" cy="228" r="16" fill="#2b50e0" stroke="#14172e" stroke-width="5"/>
+          <circle cx="18" cy="228" r="16" fill="#e6392e" stroke="#14172e" stroke-width="5"/>
+        </svg>
+        <span class="who">red glove = its LEFT hand</span>
+      </div>
+    </div>
+    <p class="verdict" id="trapVerdict" aria-live="polite">This is you, facing the mirror. The red glove is on your right hand. Now turn around two different ways — and compare with what the mirror shows.</p>
+  </div>
+</section>
+
+<!-- 3 TEXT -->
+<section id="text">
+  <div class="sec-head reveal"><div class="sec-num" style="background:var(--mint)">3</div>
+    <h2>Why writing looks backwards</h2></div>
+  <p class="sec-sub reveal">Hold a page up to a mirror and the text reverses — not because the mirror scrambles left and right, but because you <strong>turned the page around a vertical axis</strong> to face it. Type anything and watch. Then try the transparent sheet: that&rsquo;s the real proof.</p>
+
+  <div class="panel reveal" style="margin-bottom:26px">
+    <label for="wordInput" style="font-weight:800;display:block;margin-bottom:10px">Type a word or name</label>
+    <input class="text-input" id="wordInput" type="text" maxlength="14" value="HELLO" autocomplete="off" spellcheck="false">
+    <div class="chiprow" role="group" aria-label="Preset words">
+      <button class="chip" data-word="HELLO">HELLO</button>
+      <button class="chip" data-word="AMBULANCE">AMBULANCE</button>
+      <button class="chip" data-word="RACE CAR">RACE CAR</button>
+      <button class="chip" data-word="MOM">MOM</button>
+      <button class="chip" data-word="999">999</button>
+    </div>
+    <div class="trio" style="margin-top:20px">
+      <div class="panel word-tile" style="box-shadow:6px 6px 0 var(--shadow)">
+        <span class="tag" style="background:#fff">On paper</span>
+        <div class="word" id="wordPaper">HELLO</div>
+        <p class="cap">readable, as written</p>
+      </div>
+      <div class="panel word-tile mirror-tile" style="box-shadow:6px 6px 0 var(--shadow)">
+        <span class="tag" style="background:#fff">In the mirror</span>
+        <div class="word mirrored" id="wordMirror">HELLO</div>
+        <p class="cap" style="color:#33506e">front-to-back flipped</p>
+      </div>
+      <div class="panel word-tile amb-tile" style="box-shadow:6px 6px 0 var(--shadow)">
+        <span class="tag" style="background:#fff">Painted pre-flipped</span>
+        <div class="word mirrored" id="wordAmb">HELLO</div>
+        <p class="cap" style="color:#5c4a12">…so drivers read it correctly in their rear-view mirror</p>
+      </div>
+    </div>
+    <p class="callout" style="margin-top:22px">Notice <strong>RACE CAR</strong>: it reads the same backwards as forwards — yet in the mirror the <em>letters themselves</em> are still flipped. A palindrome fixes the order, not the shapes. And <strong>MOM</strong> almost survives, because M and O are nearly symmetric.</p>
+  </div>
+
+  <div class="panel reveal">
+    <span class="tag" style="background:var(--pink)">The transparent-sheet proof</span>
+    <h3>Write on glass. Walk around it.</h3>
+    <p class="cap" style="margin-bottom:6px">Imagine this word written on a sheet of glass. Slide to walk around to the other side — you&rsquo;re now reading it <em>through</em> the glass, back-to-front. That&rsquo;s exactly the view a mirror gives you. No left-right magic required.</p>
+    <div class="sheet-stage">
+      <div class="sheet" id="sheet">
+        <div class="sheet-face"><span id="sheetWord">HELLO</span><small>WRITTEN ON GLASS · FRONT SIDE</small></div>
+      </div>
+    </div>
+    <div class="slider-row">
+      <span class="end">front<br>side</span>
+      <input type="range" id="sheetSlider" min="0" max="180" value="0" step="1" aria-label="Walk around the glass sheet, degrees">
+      <span class="end">back side<br>(mirror view)</span>
+    </div>
+    <div class="controls" style="margin:8px 0 0">
+      <button class="btn small blue" id="sheetFlipTop">Flip it over the top edge instead</button>
+      <span class="cap" id="sheetCap" aria-live="polite">0° — reading the front, normal.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4 GLOVE -->
+<section id="glove">
+  <div class="sec-head reveal"><div class="sec-num" style="background:var(--lilac)">4</div>
+    <h2>The glove that can never fit</h2></div>
+  <p class="sec-sub reveal">Front-to-back reversal changes <strong>handedness</strong> — scientists call it <em>chirality</em>. Your right glove&rsquo;s reflection is a perfect <strong>left</strong> glove. Rotate the reflection any way you like: it will never match the original. Only another mirror can turn it back.</p>
+  <div class="duo">
+    <div class="panel reveal" style="text-align:center">
+      <span class="tag" style="background:var(--coral);color:#fff">Real right glove</span>
+      <div class="glove-stage">
+        <svg viewBox="0 0 200 250" role="img" aria-label="A right glove, palm facing you, thumb on the right">
+          <defs><g id="gloveShape">
+            <ellipse cx="42" cy="150" rx="23" ry="50" transform="rotate(24 42 150)" fill="#ff5a4e" stroke="#14172e" stroke-width="6"/>
+            <path d="M58 218 L58 92 Q58 30 106 28 Q154 30 154 92 L154 218Z" fill="#ff5a4e" stroke="#14172e" stroke-width="6"/>
+            <path d="M82 40 V96 M106 34 V100 M130 40 V96" stroke="#14172e" stroke-width="5" stroke-linecap="round"/>
+            <rect x="50" y="212" width="112" height="30" rx="9" fill="#ffc531" stroke="#14172e" stroke-width="6"/>
+          </g></defs>
+          <g transform="translate(200,0) scale(-1,1)"><use href="#gloveShape"/></g>
+        </svg>
+      </div>
+      <p class="cap">Palm facing you. Thumb on the <strong>right</strong> edge.</p>
+    </div>
+    <div class="panel reveal" style="text-align:center;background:linear-gradient(160deg,var(--mirror1),var(--mirror2));color:#12233d">
+      <span class="tag" style="background:#fff">Its reflection</span>
+      <div class="glove-stage">
+        <div id="mirrorGloveWrap">
+          <svg viewBox="0 0 200 250" role="img" aria-label="The reflected glove, thumb on the left: a left glove">
+            <use href="#gloveShape"/>
+          </svg>
+        </div>
+      </div>
+      <p class="cap" style="color:#33506e">Thumb on the <strong>left</strong> edge — a left glove.</p>
+    </div>
+  </div>
+  <div class="panel reveal" style="margin-top:26px">
+    <div class="slider-row">
+      <span class="end">rotate<br>0°</span>
+      <input type="range" id="gloveSlider" min="0" max="360" value="0" step="5" aria-label="Rotate the reflected glove, degrees">
+      <span class="end">360°</span>
+    </div>
+    <div class="controls" style="margin:10px 0 0">
+      <button class="btn small" id="gloveCheck">Does it match now?</button>
+      <button class="btn small blue" id="gloveFlip" aria-pressed="false">Flip it with a second mirror</button>
+      <span class="cap" id="gloveCap" aria-live="polite">Spin it all the way around. Watch the thumb.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 5 TILT -->
+<section id="tilt">
+  <div class="sec-head reveal"><div class="sec-num" style="background:var(--sky)">5</div>
+    <h2>Put the mirror on the floor</h2></div>
+  <p class="sec-sub reveal">If mirrors truly preferred left-right, a floor mirror would too. It doesn&rsquo;t: lay the mirror flat and suddenly <strong>up and down</strong> flip instead. The rule was never about left or right — a mirror reverses whichever axis points <strong>straight into its surface</strong>. Tilt it and watch that axis rotate.</p>
+  <div class="panel reveal">
+    <svg id="tiltSvg" viewBox="0 0 680 540" role="img" aria-label="Side view: a person and their reflection as a mirror tilts from wall to floor">
+      <rect x="20" y="300" width="640" height="222" rx="16" fill="#b79cff" opacity=".22"/>
+      <text x="640" y="512" text-anchor="end" font-family="IBM Plex Mono" font-weight="700" font-size="14" fill="currentColor">virtual space</text>
+      <line x1="20" y1="300" x2="660" y2="300" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <g stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".55">
+        <path d="M70 300 l-16 18 M150 300 l-16 18 M560 300 l-16 18 M630 300 l-16 18"/>
+      </g>
+      <!-- ghost (drawn by JS transform) -->
+      <g id="ghost" opacity=".62"></g>
+      <!-- person, profile facing right -->
+      <g id="tiltPerson"></g>
+      <!-- mirror -->
+      <line id="tiltMirror" x1="400" y1="300" x2="400" y2="104" stroke="#2b50e0" stroke-width="13" stroke-linecap="round"/>
+      <line id="tiltMirrorShine" x1="400" y1="300" x2="400" y2="104" stroke="#a8dcff" stroke-width="5" stroke-linecap="round"/>
+      <!-- flipping axis arrow -->
+      <g id="axisArrow">
+        <line id="axisLine" x1="330" y1="200" x2="470" y2="200" stroke="#ff5a4e" stroke-width="7" stroke-linecap="round"/>
+        <path id="axisHeadA" d="" fill="#ff5a4e"/><path id="axisHeadB" d="" fill="#ff5a4e"/>
+      </g>
+      <text id="axisLabel" x="400" y="176" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="15" fill="#ff5a4e">the axis that flips</text>
+      <text id="tiltState" x="34" y="52" font-family="Bricolage Grotesque" font-weight="800" font-size="30" fill="currentColor">Wall mirror</text>
+    </svg>
+    <div class="slider-row">
+      <span class="end">wall<br>mirror</span>
+      <input type="range" id="tiltSlider" min="0" max="90" value="0" step="1" aria-label="Tilt the mirror from wall to floor, degrees">
+      <span class="end">floor<br>mirror</span>
+    </div>
+    <div class="controls" style="margin:8px 0 0">
+      <button class="btn small blue" data-tilt="0">Wall · 0°</button>
+      <button class="btn small yellow" data-tilt="45">Tilted · 45°</button>
+      <button class="btn small" data-tilt="90">Floor · 90°</button>
+      <span class="cap" id="tiltCap" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 6 RAYS -->
+<section id="rays">
+  <div class="sec-head reveal"><div class="sec-num" style="background:var(--pink)">6</div>
+    <h2>Why the image hides behind the glass</h2></div>
+  <p class="sec-sub reveal">Light bounces off a mirror at the same angle it arrived. Your eye receives the bounced ray and assumes it travelled in a straight line — so your brain places the candle <strong>behind the mirror</strong>, where the dashed lines meet. Drag the candle and the eye; the geometry never breaks.</p>
+  <div class="panel reveal">
+    <svg id="raySvg" viewBox="0 0 680 440" role="img" aria-label="Ray diagram: light from a candle reflects off a mirror into an eye; dashed lines show the virtual image">
+      <rect x="392" y="24" width="268" height="392" rx="16" fill="#b79cff" opacity=".22"/>
+      <text x="646" y="52" text-anchor="end" font-family="IBM Plex Mono" font-weight="700" font-size="14" fill="currentColor">behind mirror</text>
+      <line x1="392" y1="30" x2="392" y2="410" stroke="#2b50e0" stroke-width="12" stroke-linecap="round"/>
+      <g stroke="#2b50e0" stroke-width="4" stroke-linecap="round">
+        <path d="M392 70 l26 -18 M392 130 l26 -18 M392 190 l26 -18 M392 250 l26 -18 M392 310 l26 -18 M392 370 l26 -18"/>
+      </g>
+      <line id="normalLine" x1="300" y1="220" x2="484" y2="220" stroke="currentColor" stroke-width="3" stroke-dasharray="7 8" opacity=".6"/>
+      <line id="rayIn" x1="170" y1="130" x2="392" y2="220" stroke="#ffc531" stroke-width="7" stroke-linecap="round"/>
+      <line id="rayOut" x1="392" y1="220" x2="150" y2="320" stroke="#ffc531" stroke-width="7" stroke-linecap="round"/>
+      <line id="rayVirtual" x1="392" y1="220" x2="614" y2="130" stroke="currentColor" stroke-width="4" stroke-dasharray="9 9" opacity=".7"/>
+      <text id="angleIn" x="330" y="200" font-family="IBM Plex Mono" font-weight="700" font-size="16" fill="currentColor"></text>
+      <text id="angleOut" x="330" y="252" font-family="IBM Plex Mono" font-weight="700" font-size="16" fill="currentColor"></text>
+      <g id="virtualCandle" opacity=".55"></g>
+      <g id="candle" class="draggable" tabindex="0" role="slider" aria-label="Candle position. Drag, or use arrow keys."></g>
+      <g id="eye" class="draggable" tabindex="0" role="slider" aria-label="Eye position. Drag, or use arrow keys."></g>
+    </svg>
+    <p class="cap" id="rayCap" aria-live="polite"></p>
+    <p class="hint">Drag the candle and the eye around.</p>
+  </div>
+</section>
+
+<!-- 7 TWO MIRRORS -->
+<section id="two">
+  <div class="sec-head reveal"><div class="sec-num" style="background:var(--mint)">7</div>
+    <h2>Two mirrors undo the trick</h2></div>
+  <p class="sec-sub reveal">Flip front-to-back twice and handedness comes back. Stand in the corner of two mirrors at <strong>90°</strong> and you meet a “true mirror” image: text reads correctly and your right hand looks like a right hand — the way other people see you. Narrow the angle and the reflections multiply into a kaleidoscope.</p>
+  <div class="duo">
+    <div class="panel reveal">
+      <span class="tag" style="background:var(--yellow)">Top view · the wedge</span>
+      <svg id="wedgeSvg" viewBox="0 0 520 430" role="img" aria-label="Top view of two mirrors at an angle with repeated letter R images"></svg>
+      <div class="controls" style="margin:14px 0 0" role="group" aria-label="Mirror angle">
+        <button class="btn small blue" data-angle="180" aria-pressed="false">180° flat</button>
+        <button class="btn small blue" data-angle="120" aria-pressed="false">120°</button>
+        <button class="btn small" data-angle="90" aria-pressed="true">90° true mirror</button>
+        <button class="btn small blue" data-angle="60" aria-pressed="false">60°</button>
+        <button class="btn small blue" data-angle="45" aria-pressed="false">45°</button>
+        <button class="btn small blue" data-angle="30" aria-pressed="false">30°</button>
+      </div>
+    </div>
+    <div class="panel reveal" style="display:flex;flex-direction:column">
+      <span class="tag" style="background:var(--pink)">What you&rsquo;d see</span>
+      <div class="word-tile" style="flex:1;background:linear-gradient(155deg,var(--mirror1),var(--mirror2));border:3.5px solid var(--border);border-radius:18px;color:#12233d">
+        <div class="word" id="trueWord">HELLO</div>
+        <p class="cap" style="color:#33506e" id="trueCap"></p>
+      </div>
+      <p class="cap" style="margin-top:16px" id="wedgeCap" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 QUIZ -->
+<section id="quiz">
+  <div class="sec-head reveal"><div class="sec-num" style="background:var(--coral);color:#fff">8</div>
+    <h2>Prove it: the mirror quiz</h2></div>
+  <p class="sec-sub reveal">Five questions. No trick questions — well, except the whole topic.</p>
+  <div class="controls reveal"><span class="score-chip" id="scoreChip">Score 0 / 5</span>
+    <button class="btn small alt" id="quizReset">Restart quiz</button></div>
+  <div class="quiz-grid" id="quizGrid"></div>
+  <div class="quiz-final" id="quizFinal">
+    <h3 id="finalTitle"></h3><p id="finalText"></p>
+    <button class="btn blue" id="quizAgain">Play again</button>
+  </div>
+</section>
+
+<!-- TAKEAWAY -->
+<section id="takeaway">
+  <div class="sec-head reveal"><div class="sec-num" style="background:var(--yellow)">★</div>
+    <h2>The one-line answer</h2></div>
+  <div class="takeaway">
+    <div class="formula reveal">
+      <span class="tag" style="background:var(--yellow)">In coordinates</span>
+      <div class="big">( x , y , z ) &nbsp;→&nbsp; ( x , y , <span class="neg">−z</span> )</div>
+      <p>Side-to-side (x) and up-down (y) pass through untouched. Only the axis pointing into the mirror (z) reverses. Left and right only <em>seem</em> swapped because the reflection faces you — and because you compare yourself to it by imagining a spin around a vertical axis, never a somersault.</p>
+    </div>
+    <div class="panel reveal">
+      <h3 style="margin-bottom:16px">Try it in real life</h3>
+      <ul class="try-list">
+        <li><span class="n" style="background:var(--coral);color:#fff">1</span><span>Write on a clear plastic sheet. Read it from the back — that&rsquo;s the mirror view, no mirror needed.</span></li>
+        <li><span class="n" style="background:var(--yellow)">2</span><span>Point east, north, and up at a mirror. Only the point aimed <em>into</em> the glass comes back at you.</span></li>
+        <li><span class="n" style="background:var(--mint)">3</span><span>Hold two mirrors at a right angle, edge to edge, and read a book cover in the corner. True mirror!</span></li>
+        <li><span class="n" style="background:var(--sky)">4</span><span>Check your phone&rsquo;s front camera: the preview is usually mirrored like a bathroom mirror, while the saved photo often isn&rsquo;t. Spot the difference in your shirt text.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="big">Up stays up. East stays east.<br>Only front becomes back.</div>
+  <p>An interactive explorable · every character, glove and ray drawn in code</p>
+</footer>
+
+<script>
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+
+/* marquee */
+(function(){
+  var words=["FRONT ⇄ BACK","UP STAYS UP","EAST STAYS EAST","( x , y , z ) → ( x , y , −z )","NO LEFT-RIGHT MAGIC"];
+  var half=words.concat(words).map(function(w){return "<span>"+w+" ✦</span>"}).join("");
+  $("#marqueeTrack").innerHTML=half+half;
+})();
+
+/* progress + reveal */
+window.addEventListener("scroll",function(){
+  var h=document.documentElement;
+  $("#progress").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+$$(".reveal").forEach(function(el){io.observe(el)});
+
+/* ---------- 1 · coordinate lab ---------- */
+var frontCaps={
+  right:"You point to your right. The reflection points to the same side of the room — but since it faces you, that is its left hand. Nothing crossed over.",
+  up:"You point up, it points up. The up-down axis lies flat against the mirror's surface, so the mirror leaves it completely alone.",
+  toward:"You point into the mirror — and it points straight back out at you. This is the one direction that reverses: front becomes back."
+};
+var youPos={x:260,y:286};
+function setPoint(mode){
+  $("#frontSvg").dataset.mode=mode;
+  $("#topSvg").dataset.mode=mode;
+  $("#frontCap").textContent=frontCaps[mode];
+  $$("[data-point]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.point===mode?"true":"false")});
+  $("#axisX").className="axis"+(mode==="right"?" hot same":"");
+  $("#axisY").className="axis"+(mode==="up"?" hot same":"");
+  $("#axisZ").className="axis"+(mode==="toward"?" hot flip":"");
+}
+$$("[data-point]").forEach(function(b){b.addEventListener("click",function(){setPoint(b.dataset.point)})});
+function placeYou(){
+  var x=youPos.x,y=youPos.y,iy=196-y; /* mirror line y=98 */
+  $("#youToken").setAttribute("transform","translate("+x+","+y+")");
+  $("#imageToken").setAttribute("transform","translate("+x+","+iy+")");
+  var link=$("#linkLine");link.setAttribute("x1",x);link.setAttribute("x2",x);
+  link.setAttribute("y1",y);link.setAttribute("y2",iy);
+  $("#tickA").setAttribute("d","M"+(x-12)+" "+((y+98)/2)+" h24");
+  $("#tickB").setAttribute("d","M"+(x-12)+" "+((iy+98)/2)+" h24");
+  var d=Math.round((y-98)/4);
+  var lbl=$("#distLabel");lbl.setAttribute("x",x+16);lbl.setAttribute("y",98+34);
+  lbl.textContent=d+" cm each way";
+  $("#youToken").setAttribute("aria-valuetext",d+" centimetres from the mirror");
+}
+function svgPoint(svg,evt){
+  var r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;
+  return {x:(evt.clientX-r.left)/r.width*vb.width+vb.x,y:(evt.clientY-r.top)/r.height*vb.height+vb.y};
+}
+function makeDraggable(svg,el,onMove){
+  var dragging=false;
+  el.addEventListener("pointerdown",function(e){dragging=true;el.setPointerCapture(e.pointerId);e.preventDefault()});
+  el.addEventListener("pointermove",function(e){if(dragging)onMove(svgPoint(svg,e))});
+  el.addEventListener("pointerup",function(){dragging=false});
+  el.addEventListener("pointercancel",function(){dragging=false});
+}
+makeDraggable($("#topSvg"),$("#youToken"),function(p){
+  youPos.x=clamp(p.x,110,380);youPos.y=clamp(p.y,196,352);placeYou();
+});
+$("#youToken").addEventListener("keydown",function(e){
+  var s=e.shiftKey?22:9,used=true;
+  if(e.key==="ArrowLeft")youPos.x-=s;else if(e.key==="ArrowRight")youPos.x+=s;
+  else if(e.key==="ArrowUp")youPos.y-=s;else if(e.key==="ArrowDown")youPos.y+=s;else used=false;
+  if(used){e.preventDefault();youPos.x=clamp(youPos.x,110,380);youPos.y=clamp(youPos.y,196,352);placeYou()}
+});
+setPoint("right");placeYou();
+
+/* ---------- 2 · comparison trap ---------- */
+var trapText={
+  reset:"This is you, facing the mirror. The red glove is on your right hand. Now turn around two different ways — and compare with what the mirror shows.",
+  spin:"You spun around a vertical axis, like turning to face a friend. Now you face the same way as your reflection — head up, red glove on the opposite side of the room from where the reflection's red glove is. That mismatch is the 'left-right flip' your brain reports.",
+  somersault:"You somersaulted forward around a horizontal axis. Now you face the same way as your reflection too — but upside down. Compared this way, the mirror seems to flip up and down instead! Gravity is why nobody compares this way.",
+  mirror:"The mirror never turned you around at all. It kept your head up, kept the red glove on the same side of the room, and only reversed front-to-back — so the glove lands on the reflection's left hand, and the R reads backwards."
+};
+function setTrap(mode){
+  var card=$("#trapCard"),stage=$("#trapStage");
+  stage.classList.toggle("mirror-on",mode==="mirror");
+  card.style.transform=mode==="spin"?"rotateY(180deg)":mode==="somersault"?"rotateX(180deg)":"rotateY(0deg)";
+  $("#trapVerdict").textContent=trapText[mode];
+  $$("[data-trap]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.trap===mode?"true":"false")});
+}
+$$("[data-trap]").forEach(function(b){b.addEventListener("click",function(){setTrap(b.dataset.trap)})});
+
+/* ---------- 3 · text playground ---------- */
+function setWord(w){
+  w=(w||"").toUpperCase().slice(0,14)||"HELLO";
+  $("#wordPaper").textContent=w;$("#wordMirror").textContent=w;
+  $("#wordAmb").textContent=w;$("#sheetWord").textContent=w;$("#trueWord").textContent=w;
+}
+$("#wordInput").addEventListener("input",function(e){setWord(e.target.value)});
+$$("[data-word]").forEach(function(b){b.addEventListener("click",function(){
+  $("#wordInput").value=b.dataset.word;setWord(b.dataset.word);
+})});
+var sheetFlip=false;
+function updateSheet(){
+  var deg=+$("#sheetSlider").value;
+  $("#sheet").style.transform="rotateX("+(sheetFlip?180:0)+"deg) rotateY("+deg+"deg)";
+  var cap;
+  if(sheetFlip)cap="Flipped over the top edge: now it's upside down AND read through the back. Turning a page this way swaps up-down — mirrors never do this, because you never present a page to a mirror this way.";
+  else if(deg<8)cap=deg+"° — reading the front, normal.";
+  else if(deg>172)cap=deg+"° — you're behind the glass now. The word reads backwards, exactly like a mirror image. You changed sides front-to-back; left and right never moved.";
+  else cap=deg+"° — walking around the edge of the glass…";
+  $("#sheetCap").textContent=cap;
+}
+$("#sheetSlider").addEventListener("input",updateSheet);
+$("#sheetFlipTop").addEventListener("click",function(){
+  sheetFlip=!sheetFlip;
+  this.textContent=sheetFlip?"Flip it back upright":"Flip it over the top edge instead";
+  updateSheet();
+});
+setWord("HELLO");updateSheet();
+
+/* ---------- 4 · glove ---------- */
+var gloveFlipped=false;
+function updateGlove(){
+  var deg=+$("#gloveSlider").value;
+  $("#mirrorGloveWrap").style.transform="rotate("+deg+"deg) scaleX("+(gloveFlipped?-1:1)+")";
+}
+$("#gloveSlider").addEventListener("input",function(){
+  updateGlove();
+  if(!gloveFlipped)$("#gloveCap").textContent="Rotated "+this.value+"°. The thumb is still on the wrong edge for a right glove.";
+});
+$("#gloveCheck").addEventListener("click",function(){
+  $("#gloveCap").textContent=gloveFlipped
+    ?"It matches! But notice how you did it — with a second front-to-back flip. Two mirrors cancel out."
+    :"Nope — never. Rotation can move the thumb around, but it can't move it to the other edge. The reflection is a left glove, full stop.";
+});
+$("#gloveFlip").addEventListener("click",function(){
+  gloveFlipped=!gloveFlipped;
+  this.setAttribute("aria-pressed",gloveFlipped?"true":"false");
+  this.textContent=gloveFlipped?"Take the second mirror away":"Flip it with a second mirror";
+  updateGlove();
+  $("#gloveCap").textContent=gloveFlipped
+    ?"Second flip applied. Now it matches the right glove — handedness restored."
+    :"Back to a single reflection: a left glove again.";
+});
+updateGlove();
+
+/* ---------- 5 · tilt mirror ---------- */
+function profileFigure(dir,shirt){
+  /* local coords: origin at feet, head up, nose toward dir (+1 right / -1 left) */
+  return '<path d="M'+(-16*dir)+' 0 L'+(-10*dir)+' -74 M'+(18*dir)+' 0 L'+(8*dir)+' -74" stroke="#14172e" stroke-width="17" stroke-linecap="round" fill="none"/>'
+    +'<path d="M-24 -72 Q0 -88 24 -72 L20 -138 Q0 -150 -20 -138Z" fill="'+shirt+'" stroke="#14172e" stroke-width="6"/>'
+    +'<circle cx="0" cy="-172" r="27" fill="#f2b183" stroke="#14172e" stroke-width="6"/>'
+    +'<path d="M'+(-27*dir)+' -178 Q'+(-24*dir)+' -206 2 -204 Q'+(26*dir)+' -202 '+(27*dir)+' -176 Q'+(10*dir)+' -192 '+(-8*dir)+' -190 Q'+(-22*dir)+' -188 '+(-27*dir)+' -178Z" fill="#33304f"/>'
+    +'<path d="M'+(24*dir)+' -170 L'+(40*dir)+' -162 L'+(24*dir)+' -154Z" fill="#f2b183" stroke="#14172e" stroke-width="4"/>'
+    +'<circle cx="'+(12*dir)+'" cy="-174" r="4" fill="#14172e"/>'
+    +'<path d="M'+(14*dir)+' -122 Q'+(48*dir)+' -112 '+(58*dir)+' -92" fill="none" stroke="'+shirt+'" stroke-width="19" stroke-linecap="round"/>'
+    +'<circle cx="'+(60*dir)+'" cy="-88" r="12" fill="#f2b183" stroke="#14172e" stroke-width="5"/>';
+}
+$("#tiltPerson").innerHTML=profileFigure(1,"#ff5a4e");
+$("#tiltPerson").setAttribute("transform","translate(190,300)");
+$("#ghost").innerHTML=profileFigure(-1,"#2b50e0");
+var tiltCaps={
+  wall:"Wall mirror: the flipping axis is horizontal, pointing into the glass. Front becomes back; up stays up.",
+  mid:"At 45° the flipping axis points diagonally, and your reflection leans at twice the tilt — reflections always rotate by double the mirror's angle.",
+  floor:"Floor mirror: the flipping axis is now vertical, so up and down swap. Your reflection hangs head-down beneath your feet, like in a still lake. Same mirror, same rule — different axis."
+};
+function setTilt(deg){
+  var th=deg*Math.PI/180;
+  var Q={x:400,y:300};
+  var d={x:-Math.sin(th),y:-Math.cos(th)};           /* mirror direction */
+  var top={x:Q.x+d.x*205,y:Q.y+d.y*205};
+  var m=$("#tiltMirror"),s=$("#tiltMirrorShine");
+  [m,s].forEach(function(l){l.setAttribute("x1",Q.x);l.setAttribute("y1",Q.y);l.setAttribute("x2",top.x);l.setAttribute("y2",top.y)});
+  /* reflect person centre (190,205) across mirror line */
+  var P={x:190,y:205},vx=P.x-Q.x,vy=P.y-Q.y;
+  var t=vx*d.x+vy*d.y;
+  var foot={x:Q.x+d.x*t,y:Q.y+d.y*t};
+  var R={x:2*foot.x-P.x,y:2*foot.y-P.y};
+  /* reflected up-vector -> ghost rotation (feet origin: centre is 95 above feet) */
+  var u={x:0,y:-1},ud=u.x*d.x+u.y*d.y;
+  var up={x:2*ud*d.x-u.x,y:2*ud*d.y-u.y};
+  var phi=Math.atan2(up.x,-up.y)*180/Math.PI;
+  var feet={x:R.x-up.x*95,y:R.y-up.y*95};
+  $("#ghost").setAttribute("transform","translate("+feet.x+","+feet.y+") rotate("+phi+")");
+  /* flipping-axis double arrow at mirror midpoint */
+  var mid={x:Q.x+d.x*130,y:Q.y+d.y*130};
+  var n={x:-Math.cos(th),y:-Math.sin(th)};
+  var a={x:mid.x-n.x*74,y:mid.y-n.y*74},b={x:mid.x+n.x*74,y:mid.y+n.y*74};
+  var line=$("#axisLine");
+  line.setAttribute("x1",a.x);line.setAttribute("y1",a.y);line.setAttribute("x2",b.x);line.setAttribute("y2",b.y);
+  function head(p,dirx,diry){
+    var px=-diry,py=dirx;
+    return "M"+(p.x+dirx*20)+" "+(p.y+diry*20)+" L"+(p.x+px*11)+" "+(p.y+py*11)+" L"+(p.x-px*11)+" "+(p.y-py*11)+"Z";
+  }
+  $("#axisHeadA").setAttribute("d",head(b,n.x,n.y));
+  $("#axisHeadB").setAttribute("d",head(a,-n.x,-n.y));
+  var lbl=$("#axisLabel");
+  lbl.setAttribute("x",clamp(mid.x+n.x*118,90,590));lbl.setAttribute("y",clamp(mid.y+n.y*118-8,30,520));
+  $("#tiltState").textContent=deg<4?"Wall mirror":deg>86?"Floor mirror":"Tilted "+deg+"°";
+  $("#tiltCap").textContent=deg<4?tiltCaps.wall:deg>86?tiltCaps.floor:tiltCaps.mid;
+  $("#tiltSlider").value=deg;
+}
+$("#tiltSlider").addEventListener("input",function(){setTilt(+this.value)});
+$$("[data-tilt]").forEach(function(b){b.addEventListener("click",function(){setTilt(+b.dataset.tilt)})});
+setTilt(0);
+
+/* ---------- 6 · rays ---------- */
+function candleSVG(ghost){
+  return '<circle class="halo" r="46" cy="-6" fill="none" stroke="none"/>'
+    +'<path d="M0 -44 Q15 -24 0 -8 Q-15 -24 0 -44Z" fill="'+(ghost?"#8fd8ff":"#ffc531")+'" stroke="#14172e" stroke-width="4"/>'
+    +'<rect x="-15" y="-6" width="30" height="58" rx="6" fill="'+(ghost?"#b79cff":"#ff5a4e")+'" stroke="#14172e" stroke-width="5"/>'
+    +'<path d="M-15 12 q8 10 15 0 q7 10 15 0" fill="none" stroke="#fff" stroke-width="5"/>';
+}
+function eyeSVG(){
+  return '<circle class="halo" r="44" fill="none" stroke="none"/>'
+    +'<path d="M-38 0 Q0 -34 38 0 Q0 34 -38 0Z" fill="#fff" stroke="#14172e" stroke-width="6"/>'
+    +'<circle cx="8" cy="0" r="15" fill="#2b50e0" stroke="#14172e" stroke-width="4"/>'
+    +'<circle cx="8" cy="0" r="6" fill="#14172e"/>'
+    +'<path d="M-26 -20 l-10 -14 M0 -28 l0 -16 M26 -20 l10 -14" stroke="#14172e" stroke-width="5" stroke-linecap="round"/>';
+}
+$("#candle").innerHTML=candleSVG(false);
+$("#virtualCandle").innerHTML=candleSVG(true);
+$("#eye").innerHTML=eyeSVG();
+var candlePos={x:170,y:140},eyePos={x:150,y:330};
+function updateRays(){
+  var mx=392;
+  var flame={x:candlePos.x,y:candlePos.y-26};
+  var pupil={x:eyePos.x+8,y:eyePos.y};
+  var virt={x:2*mx-flame.x,y:flame.y};
+  var t=(mx-pupil.x)/(virt.x-pupil.x);
+  var my=pupil.y+(virt.y-pupil.y)*t;
+  $("#candle").setAttribute("transform","translate("+candlePos.x+","+candlePos.y+")");
+  $("#eye").setAttribute("transform","translate("+eyePos.x+","+eyePos.y+")");
+  $("#virtualCandle").setAttribute("transform","translate("+virt.x+","+(virt.y+26)+")");
+  function setLine(id,x1,y1,x2,y2){var l=$(id);l.setAttribute("x1",x1);l.setAttribute("y1",y1);l.setAttribute("x2",x2);l.setAttribute("y2",y2)}
+  setLine("#rayIn",flame.x,flame.y,mx,my);
+  setLine("#rayOut",mx,my,pupil.x,pupil.y);
+  setLine("#rayVirtual",mx,my,virt.x,virt.y);
+  setLine("#normalLine",mx-96,my,mx+96,my);
+  var aIn=Math.abs(Math.atan2(flame.y-my,mx-flame.x)*180/Math.PI);
+  var aOut=Math.abs(Math.atan2(pupil.y-my,mx-pupil.x)*180/Math.PI);
+  var ai=$("#angleIn"),ao=$("#angleOut");
+  ai.setAttribute("x",mx-88);ai.setAttribute("y",my-14);ai.textContent="θ = "+Math.round(aIn)+"°";
+  ao.setAttribute("x",mx-88);ao.setAttribute("y",my+34);ao.textContent="θ = "+Math.round(aOut)+"°";
+  $("#rayCap").textContent="Angle in = angle out ("+Math.round(aIn)+"°). Your eye extends the bounced ray straight backwards, so the candle appears behind the mirror — as far behind as the real one is in front.";
+}
+makeDraggable($("#raySvg"),$("#candle"),function(p){candlePos.x=clamp(p.x,150,330);candlePos.y=clamp(p.y,80,370);updateRays()});
+makeDraggable($("#raySvg"),$("#eye"),function(p){eyePos.x=clamp(p.x,70,320);eyePos.y=clamp(p.y,70,390);updateRays()});
+function keyDrag(el,pos,xr,yr){
+  el.addEventListener("keydown",function(e){
+    var s=e.shiftKey?22:9,used=true;
+    if(e.key==="ArrowLeft")pos.x-=s;else if(e.key==="ArrowRight")pos.x+=s;
+    else if(e.key==="ArrowUp")pos.y-=s;else if(e.key==="ArrowDown")pos.y+=s;else used=false;
+    if(used){e.preventDefault();pos.x=clamp(pos.x,xr[0],xr[1]);pos.y=clamp(pos.y,yr[0],yr[1]);updateRays()}
+  });
+}
+keyDrag($("#candle"),candlePos,[150,330],[80,370]);
+keyDrag($("#eye"),eyePos,[70,320],[70,390]);
+updateRays();
+
+/* ---------- 7 · two mirrors ---------- */
+function matMul(A,B){ /* apply B then A, [a,b,c,d] for x'=ax+cy, y'=bx+dy */
+  return [A[0]*B[0]+A[2]*B[1],A[1]*B[0]+A[3]*B[1],A[0]*B[2]+A[2]*B[3],A[1]*B[2]+A[3]*B[3]];
+}
+function reflectMat(ang){var c=Math.cos(2*ang),s=Math.sin(2*ang);return [c,s,s,-c]}
+function drawWedge(deg){
+  var svg=$("#wedgeSvg"),cx=260,cy=205,R=130;
+  var th=deg*Math.PI/180;
+  var a1=-Math.PI/2-th/2,a2=-Math.PI/2+th/2; /* wedge opens upward */
+  var html='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+34)+'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 9" opacity=".4"/>';
+  /* generate dihedral group images of an R sitting on the bisector */
+  var obj={x:0,y:-R};
+  var mats=[[1,0,0,1]],seen={},queue=[[1,0,0,1]];
+  seen["0,"+(-R)]=1;
+  var gens=[reflectMat(a1),reflectMat(a2)];
+  while(queue.length){
+    var cur=queue.shift();
+    for(var i=0;i<2;i++){
+      var nxt=matMul(gens[i],cur);
+      var px=Math.round(nxt[0]*obj.x+nxt[2]*obj.y),py=Math.round(nxt[1]*obj.x+nxt[3]*obj.y);
+      var key=px+","+py;
+      if(!seen[key]&&mats.length<24){seen[key]=1;mats.push(nxt);queue.push(nxt)}
+    }
+  }
+  var palette=["#ff5a4e","#2b50e0","#25c79a","#ff8fc7","#b79cff","#e8a100"];
+  mats.forEach(function(m,i){
+    var px=cx+m[0]*obj.x+m[2]*obj.y,py=cy+m[1]*obj.x+m[3]*obj.y;
+    var real=i===0;
+    html+='<g transform="matrix('+m[0].toFixed(3)+' '+m[1].toFixed(3)+' '+m[2].toFixed(3)+' '+m[3].toFixed(3)+' '+px.toFixed(1)+' '+py.toFixed(1)+')">'
+      +'<circle r="27" fill="'+(real?"#ffc531":"#ffffff")+'" stroke="#14172e" stroke-width="4" opacity="'+(real?1:.92)+'"/>'
+      +'<text y="11" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="32" fill="'+palette[i%palette.length]+'">R</text></g>';
+  });
+  [a1,a2].forEach(function(a){
+    html+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+Math.cos(a)*(R+52))+'" y2="'+(cy+Math.sin(a)*(R+52))+'" stroke="#2b50e0" stroke-width="11" stroke-linecap="round"/>'
+      +'<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+Math.cos(a)*(R+52))+'" y2="'+(cy+Math.sin(a)*(R+52))+'" stroke="#a8dcff" stroke-width="4" stroke-linecap="round"/>';
+  });
+  html+='<circle cx="'+cx+'" cy="'+cy+'" r="9" fill="#14172e"/>';
+  html+='<text x="'+cx+'" y="'+(cy+R+64)+'" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="15" fill="currentColor">'+deg+'° between mirrors · '+(mats.length-1)+' image'+(mats.length-1===1?"":"s")+'</text>';
+  svg.innerHTML=html;
+  $$("[data-angle]").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.angle===deg?"true":"false")});
+  var word=$("#trueWord"),cap=$("#trueCap"),wcap=$("#wedgeCap");
+  if(deg===180){
+    word.style.transform="scaleX(-1)";cap.textContent="one flat mirror: text reversed";
+    wcap.textContent="180° is just one flat mirror. A single front-to-back flip: the R is backwards, handedness swapped.";
+  }else if(deg===90){
+    word.style.transform="scaleX(1)";cap.textContent="true mirror: text reads correctly!";
+    wcap.textContent="At 90° the corner image has bounced twice — two flips cancel, handedness is restored, and text reads normally. This is how other people see your face. The side images are single flips, still reversed.";
+  }else{
+    word.style.transform="scaleX(1)";cap.textContent="double-bounced images read correctly; single-bounced ones don't";
+    wcap.textContent="At "+deg+"° you get "+(mats.length-1)+" images. They alternate: odd numbers of bounces are reversed, even numbers are true. Kaleidoscopes live on exactly this.";
+  }
+}
+$$("[data-angle]").forEach(function(b){b.addEventListener("click",function(){drawWedge(+b.dataset.angle)})});
+drawWedge(90);
+
+/* ---------- 8 · quiz ---------- */
+var QUIZ=[
+ {q:"You raise your right hand. Your reflection raises…",
+  opts:["Its right hand, on the opposite side of the room","Its left hand, on the same side of the room as yours","Its right hand, on the same side of the room"],
+  a:1,why:"The hand never crosses the room — east stays east. But the reflection faces you, so the hand on that side is anatomically its left."},
+ {q:"Which pointing direction does a wall mirror actually reverse?",
+  opts:["Left–right","Up–down","Front–back, straight into the glass"],
+  a:2,why:"(x, y, z) → (x, y, −z). Only the axis perpendicular to the surface flips. Point at the mirror and it points back out."},
+ {q:"You lay the mirror flat on the floor and stand over it. Now what flips?",
+  opts:["Still left–right — mirrors always prefer it","Up–down, because that axis now points into the surface","Nothing; floor mirrors don't flip anything"],
+  a:1,why:"The rule follows the surface, not your body. A floor mirror reverses the vertical axis, so your reflection hangs head-down below you."},
+ {q:"Writing on a glass sheet reads backwards from behind because…",
+  opts:["Glass bends the letters","You're seeing it front-to-back, like a mirror image","Your eyes swap left and right when looking through things"],
+  a:1,why:"Walking around the sheet changes which side faces you — front becomes back. A mirror gives you exactly that view without walking anywhere."},
+ {q:"In the corner of two mirrors at 90°, text reads correctly because…",
+  opts:["The mirrors cancel each other's silvering","Two front-to-back flips restore the original handedness","Corner light travels slower"],
+  a:1,why:"Flip twice and you're back: (−z) flipped again is z. The true-mirror image shows you as other people see you."}
+];
+var answered=0,score=0;
+function renderQuiz(){
+  answered=0;score=0;
+  $("#scoreChip").textContent="Score 0 / "+QUIZ.length;
+  $("#quizFinal").className="quiz-final";
+  var grid=$("#quizGrid");grid.innerHTML="";
+  QUIZ.forEach(function(item,qi){
+    var card=document.createElement("div");card.className="qcard";
+    card.innerHTML='<div class="qtag">Question '+(qi+1)+' of '+QUIZ.length+'</div><h3>'+item.q+'</h3>';
+    var opts=document.createElement("div");opts.className="opts";
+    item.opts.forEach(function(text,oi){
+      var btn=document.createElement("button");btn.className="opt";btn.textContent=text;
+      btn.addEventListener("click",function(){
+        if(btn.disabled)return;
+        $$(".opt",opts).forEach(function(b){b.disabled=true});
+        var right=oi===item.a;
+        btn.classList.add(right?"correct":"wrong");
+        if(!right)$$(".opt",opts)[item.a].classList.add("correct");
+        if(right)score++;
+        answered++;
+        $("#scoreChip").textContent="Score "+score+" / "+QUIZ.length;
+        explain.textContent=(right?"✓ Correct. ":"✗ Not quite. ")+item.why;
+        explain.classList.add("show");
+        if(answered===QUIZ.length)finishQuiz();
+      });
+      opts.appendChild(btn);
+    });
+    var explain=document.createElement("p");explain.className="explain";explain.setAttribute("aria-live","polite");
+    card.appendChild(opts);card.appendChild(explain);grid.appendChild(card);
+  });
+}
+function finishQuiz(){
+  var box=$("#quizFinal");
+  var titles=["Mirror rookie","Getting warmer","Front-to-back thinker","True-mirror master"];
+  var idx=score<=2?0:score===3?1:score===4?2:3;
+  $("#finalTitle").textContent=score+" / "+QUIZ.length+" — "+titles[idx];
+  $("#finalText").textContent=score===QUIZ.length
+    ?"Perfect. You now know the thing most adults get wrong: mirrors flip front and back, and your brain does the rest."
+    :"Remember the formula: (x, y, z) → (x, y, −z). Scroll back to the lab, point at the mirror once more, and retake it.";
+  box.classList.add("show");
+  var colors=["#ff5a4e","#2b50e0","#25c79a","#ff8fc7","#fff"];
+  for(var i=0;i<46;i++){
+    var c=document.createElement("span");c.className="confetti";
+    c.style.left=(Math.random()*98)+"%";
+    c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(1.6+Math.random()*1.8)+"s";
+    c.style.animationDelay=(Math.random()*.7)+"s";
+    box.appendChild(c);
+    (function(el){setTimeout(function(){el.remove()},4600)})(c);
+  }
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("#quizReset").addEventListener("click",renderQuiz);
+$("#quizAgain").addEventListener("click",function(){renderQuiz();$("#quiz").scrollIntoView({behavior:"smooth"})});
+renderQuiz();
+</script>
+</body>
+</html>
